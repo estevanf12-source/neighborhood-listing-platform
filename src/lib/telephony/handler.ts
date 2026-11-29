@@ -74,7 +74,7 @@ export function createVoiceHandler(d: TelephonyDeps) {
     } catch {
       await d.store.release(key); // let the provider retry
       d.log({ event: "sms_failed", eventId: callSid, reason: "send_error" });
-      return fail(500);
+      return xml(voiceResponse());;
     }
     return xml(voiceResponse());
   };

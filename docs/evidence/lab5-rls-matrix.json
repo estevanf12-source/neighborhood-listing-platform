@@ -1,0 +1,461 @@
+[
+  {
+    "n": 1,
+    "actor": "anon",
+    "test": "reads approved listings",
+    "expected": "rows:3",
+    "actual": "rows:3",
+    "result": "PASS",
+    "summary": "51/51"
+  },
+  {
+    "n": 2,
+    "actor": "anon",
+    "test": "cannot see draft/pending listings",
+    "expected": "rows:0",
+    "actual": "rows:0",
+    "result": "PASS",
+    "summary": "51/51"
+  },
+  {
+    "n": 3,
+    "actor": "anon",
+    "test": "reads active sponsors only",
+    "expected": "rows:2",
+    "actual": "rows:2",
+    "result": "PASS",
+    "summary": "51/51"
+  },
+  {
+    "n": 4,
+    "actor": "anon",
+    "test": "sees only approved-listing + active-sponsor links",
+    "expected": "rows:3",
+    "actual": "rows:3",
+    "result": "PASS",
+    "summary": "51/51"
+  },
+  {
+    "n": 5,
+    "actor": "anon",
+    "test": "cannot insert a listing",
+    "expected": "denied",
+    "actual": "denied",
+    "result": "PASS",
+    "summary": "51/51"
+  },
+  {
+    "n": 6,
+    "actor": "anon",
+    "test": "cannot update an approved listing",
+    "expected": "denied",
+    "actual": "denied",
+    "result": "PASS",
+    "summary": "51/51"
+  },
+  {
+    "n": 7,
+    "actor": "anon",
+    "test": "cannot read profiles",
+    "expected": "denied",
+    "actual": "denied",
+    "result": "PASS",
+    "summary": "51/51"
+  },
+  {
+    "n": 8,
+    "actor": "anon",
+    "test": "cannot read inquiries",
+    "expected": "denied",
+    "actual": "denied",
+    "result": "PASS",
+    "summary": "51/51"
+  },
+  {
+    "n": 9,
+    "actor": "anon",
+    "test": "cannot read audit_events",
+    "expected": "denied",
+    "actual": "denied",
+    "result": "PASS",
+    "summary": "51/51"
+  },
+  {
+    "n": 10,
+    "actor": "owner_a",
+    "test": "reads own (4) + others' approved (1)",
+    "expected": "rows:5",
+    "actual": "rows:5",
+    "result": "PASS",
+    "summary": "51/51"
+  },
+  {
+    "n": 11,
+    "actor": "owner_a",
+    "test": "creates own draft listing",
+    "expected": "rows:1",
+    "actual": "rows:1",
+    "result": "PASS",
+    "summary": "51/51"
+  },
+  {
+    "n": 12,
+    "actor": "owner_a",
+    "test": "cannot insert as already approved",
+    "expected": "denied",
+    "actual": "denied",
+    "result": "PASS",
+    "summary": "51/51"
+  },
+  {
+    "n": 13,
+    "actor": "owner_a",
+    "test": "cannot insert a listing owned by B",
+    "expected": "denied",
+    "actual": "denied",
+    "result": "PASS",
+    "summary": "51/51"
+  },
+  {
+    "n": 14,
+    "actor": "owner_a",
+    "test": "edits own draft",
+    "expected": "rows:1",
+    "actual": "rows:1",
+    "result": "PASS",
+    "summary": "51/51"
+  },
+  {
+    "n": 15,
+    "actor": "owner_a",
+    "test": "cannot edit own APPROVED listing",
+    "expected": "rows:0",
+    "actual": "rows:0",
+    "result": "PASS",
+    "summary": "51/51"
+  },
+  {
+    "n": 16,
+    "actor": "owner_a",
+    "test": "cannot self-approve own pending listing",
+    "expected": "denied",
+    "actual": "denied",
+    "result": "PASS",
+    "summary": "51/51"
+  },
+  {
+    "n": 17,
+    "actor": "owner_a",
+    "test": "cannot write approved_at column",
+    "expected": "denied",
+    "actual": "denied",
+    "result": "PASS",
+    "summary": "51/51"
+  },
+  {
+    "n": 18,
+    "actor": "owner_a",
+    "test": "cannot transfer ownership",
+    "expected": "denied",
+    "actual": "denied",
+    "result": "PASS",
+    "summary": "51/51"
+  },
+  {
+    "n": 19,
+    "actor": "owner_a",
+    "test": "cannot edit B's draft",
+    "expected": "rows:0",
+    "actual": "rows:0",
+    "result": "PASS",
+    "summary": "51/51"
+  },
+  {
+    "n": 20,
+    "actor": "owner_a",
+    "test": "deletes own draft",
+    "expected": "rows:1",
+    "actual": "rows:1",
+    "result": "PASS",
+    "summary": "51/51"
+  },
+  {
+    "n": 21,
+    "actor": "owner_a",
+    "test": "cannot delete B's draft",
+    "expected": "rows:0",
+    "actual": "rows:0",
+    "result": "PASS",
+    "summary": "51/51"
+  },
+  {
+    "n": 22,
+    "actor": "owner_a",
+    "test": "cannot delete own approved listing",
+    "expected": "rows:0",
+    "actual": "rows:0",
+    "result": "PASS",
+    "summary": "51/51"
+  },
+  {
+    "n": 23,
+    "actor": "owner_a",
+    "test": "cannot promote self to admin",
+    "expected": "denied",
+    "actual": "denied",
+    "result": "PASS",
+    "summary": "51/51"
+  },
+  {
+    "n": 24,
+    "actor": "owner_a",
+    "test": "can rename own profile",
+    "expected": "rows:1",
+    "actual": "rows:1",
+    "result": "PASS",
+    "summary": "51/51"
+  },
+  {
+    "n": 25,
+    "actor": "owner_a",
+    "test": "cannot read other profiles",
+    "expected": "rows:0",
+    "actual": "rows:0",
+    "result": "PASS",
+    "summary": "51/51"
+  },
+  {
+    "n": 26,
+    "actor": "owner_a",
+    "test": "cannot link INACTIVE sponsor to own draft",
+    "expected": "denied",
+    "actual": "denied",
+    "result": "PASS",
+    "summary": "51/51"
+  },
+  {
+    "n": 27,
+    "actor": "owner_a",
+    "test": "links active sponsor to own draft",
+    "expected": "rows:1",
+    "actual": "rows:1",
+    "result": "PASS",
+    "summary": "51/51"
+  },
+  {
+    "n": 28,
+    "actor": "owner_a",
+    "test": "reads inquiries on own listing",
+    "expected": "rows:1",
+    "actual": "rows:1",
+    "result": "PASS",
+    "summary": "51/51"
+  },
+  {
+    "n": 29,
+    "actor": "owner_a",
+    "test": "cannot write audit_events",
+    "expected": "denied",
+    "actual": "denied",
+    "result": "PASS",
+    "summary": "51/51"
+  },
+  {
+    "n": 30,
+    "actor": "owner_b",
+    "test": "cannot see A's draft",
+    "expected": "rows:0",
+    "actual": "rows:0",
+    "result": "PASS",
+    "summary": "51/51"
+  },
+  {
+    "n": 31,
+    "actor": "owner_b",
+    "test": "cannot read inquiries on A's listing",
+    "expected": "rows:0",
+    "actual": "rows:0",
+    "result": "PASS",
+    "summary": "51/51"
+  },
+  {
+    "n": 32,
+    "actor": "owner_b",
+    "test": "cannot edit A's pending listing",
+    "expected": "rows:0",
+    "actual": "rows:0",
+    "result": "PASS",
+    "summary": "51/51"
+  },
+  {
+    "n": 33,
+    "actor": "owner_b",
+    "test": "sees own pending sponsor",
+    "expected": "rows:1",
+    "actual": "rows:1",
+    "result": "PASS",
+    "summary": "51/51"
+  },
+  {
+    "n": 34,
+    "actor": "buyer",
+    "test": "sends inquiry on approved listing",
+    "expected": "rows:1",
+    "actual": "rows:1",
+    "result": "PASS",
+    "summary": "51/51"
+  },
+  {
+    "n": 35,
+    "actor": "buyer",
+    "test": "cannot inquire on a draft listing",
+    "expected": "denied",
+    "actual": "denied",
+    "result": "PASS",
+    "summary": "51/51"
+  },
+  {
+    "n": 36,
+    "actor": "buyer",
+    "test": "cannot spoof sender_id",
+    "expected": "denied",
+    "actual": "denied",
+    "result": "PASS",
+    "summary": "51/51"
+  },
+  {
+    "n": 37,
+    "actor": "buyer",
+    "test": "cannot edit own inquiry",
+    "expected": "denied",
+    "actual": "denied",
+    "result": "PASS",
+    "summary": "51/51"
+  },
+  {
+    "n": 38,
+    "actor": "buyer",
+    "test": "reads own inquiry only",
+    "expected": "rows:1",
+    "actual": "rows:1",
+    "result": "PASS",
+    "summary": "51/51"
+  },
+  {
+    "n": 39,
+    "actor": "admin",
+    "test": "client JWT cannot approve others' listings",
+    "expected": "rows:0",
+    "actual": "rows:0",
+    "result": "PASS",
+    "summary": "51/51"
+  },
+  {
+    "n": 40,
+    "actor": "admin",
+    "test": "client JWT cannot see others' drafts",
+    "expected": "rows:0",
+    "actual": "rows:0",
+    "result": "PASS",
+    "summary": "51/51"
+  },
+  {
+    "n": 41,
+    "actor": "admin",
+    "test": "can read own profile (server role check)",
+    "expected": "rows:1",
+    "actual": "rows:1",
+    "result": "PASS",
+    "summary": "51/51"
+  },
+  {
+    "n": 42,
+    "actor": "service_role",
+    "test": "reads every listing",
+    "expected": "rows:6",
+    "actual": "rows:6",
+    "result": "PASS",
+    "summary": "51/51"
+  },
+  {
+    "n": 43,
+    "actor": "service_role",
+    "test": "approves pending listing",
+    "expected": "rows:1",
+    "actual": "rows:1",
+    "result": "PASS",
+    "summary": "51/51"
+  },
+  {
+    "n": 44,
+    "actor": "service_role",
+    "test": "writes audit event",
+    "expected": "rows:1",
+    "actual": "rows:1",
+    "result": "PASS",
+    "summary": "51/51"
+  },
+  {
+    "n": 45,
+    "actor": "service_role",
+    "test": "approval still needs approved_at (constraint)",
+    "expected": "denied",
+    "actual": "denied (check constraint)",
+    "result": "PASS",
+    "summary": "51/51"
+  },
+  {
+    "n": 46,
+    "actor": "catalog",
+    "test": "RLS enabled on audit_events",
+    "expected": "true",
+    "actual": "true",
+    "result": "PASS",
+    "summary": "51/51"
+  },
+  {
+    "n": 47,
+    "actor": "catalog",
+    "test": "RLS enabled on inquiries",
+    "expected": "true",
+    "actual": "true",
+    "result": "PASS",
+    "summary": "51/51"
+  },
+  {
+    "n": 48,
+    "actor": "catalog",
+    "test": "RLS enabled on profiles",
+    "expected": "true",
+    "actual": "true",
+    "result": "PASS",
+    "summary": "51/51"
+  },
+  {
+    "n": 49,
+    "actor": "catalog",
+    "test": "RLS enabled on properties",
+    "expected": "true",
+    "actual": "true",
+    "result": "PASS",
+    "summary": "51/51"
+  },
+  {
+    "n": 50,
+    "actor": "catalog",
+    "test": "RLS enabled on property_sponsors",
+    "expected": "true",
+    "actual": "true",
+    "result": "PASS",
+    "summary": "51/51"
+  },
+  {
+    "n": 51,
+    "actor": "catalog",
+    "test": "RLS enabled on sponsors",
+    "expected": "true",
+    "actual": "true",
+    "result": "PASS",
+    "summary": "51/51"
+  }
+]

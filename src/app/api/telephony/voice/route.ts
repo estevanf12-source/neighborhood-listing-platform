@@ -1,5 +1,6 @@
 import { createVoiceHandler } from "@/lib/telephony/handler";
 import { getDeps } from "@/lib/telephony/config";
+import { fallbackResponse } from "@/lib/telephony/twiml";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -8,7 +9,11 @@ async function handle(req: Request) {
   try {
     return await createVoiceHandler(getDeps())(req);
   } catch {
-    return new Response(JSON.stringify({ error: "server_error" }), { status: 500 });
+    // Caller must never hear a dead line: answer with static fallback TwiML.
+    return new Response(fallbackResponse(), {
+      status: 200,
+      headers: { "Content-Type": "text/xml; charset=utf-8" },
+    });
   }
 }
 // Every method goes through the handler so non-POST gets a 405 + Allow header.

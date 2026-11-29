@@ -93,7 +93,7 @@ test("provider retry after failed send is allowed, then dedupes", async () => {
   let calls = 0;
   const flaky = { async send() { if (calls++ === 0) throw new Error("boom"); return { id: "SMok" }; } };
   const t = setup({ sms: flaky });
-  assert.equal((await t.voice(post(VOICE_URL, voiceFx))).status, 500); // provider will retry
+  assert.equal((await t.voice(post(VOICE_URL, voiceFx))).status, 200); // SMS failed: caller still gets TwiML, key released for retry
   assert.equal((await t.voice(post(VOICE_URL, voiceFx))).status, 200); // retry succeeds
   assert.equal((await t.voice(post(VOICE_URL, voiceFx))).status, 200); // later duplicate
   assert.equal(calls, 2);                                              // exactly one success

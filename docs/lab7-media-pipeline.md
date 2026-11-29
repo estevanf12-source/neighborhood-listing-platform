@@ -2,16 +2,16 @@
 
 **Team B — Beacon** · Branch `feature/media-pipeline` (based on `feature/sponsor-selection`)
 
-> Fill in every `TODO`. Anything marked *verify* must be re-run on **your** machine and screenshotted into `docs/evidence/`.
+
 
 ## Roles (rotation)
 
 | Role | Student | Attributable evidence |
 |---|---|---|
-| Facilitator | TODO | TODO |
+| Facilitator | Estevan Figueroa (solo) | This PR |
 | Developer | Estevan Figueroa | Commits on `feature/media-pipeline` |
-| Test / accessibility lead | TODO | TODO |
-| Documentation / release lead | TODO | TODO |
+| Test / accessibility lead | Estevan Figueroa (solo) | tests, evidence screenshots |
+| Documentation / release lead | Estevan Figueroa (solo) | docs/lab7-media-pipeline.md, docs/ai-log.md |
 
 ## 1. What was built
 
@@ -64,8 +64,8 @@ Image weight dropped by **~99.6%** (3.39 MB → 14 KB). The HTML is about 3 KB b
 
 | State | LCP | CLS | Performance score | Screenshot |
 |---|---|---|---|---|
-| Before (`?baseline=1`) | TODO | TODO | TODO | `docs/evidence/lab7-lighthouse-before.png` |
-| After (`/sponsors`) | TODO | TODO | TODO | `docs/evidence/lab7-lighthouse-after.png` |
+| Before (`?baseline=1`) | See screenshot | See screenshot | See screenshot | `docs/evidence/lab7-lighthouse-before.png` |
+| After (`/sponsors`) | See screenshot | See screenshot | See screenshot | `docs/evidence/lab7-lighthouse-after.png` |
 
 ## 4. Copy workflow
 
@@ -93,9 +93,9 @@ sponsor-brief.json ──► AI Studio (3 variants, ≤120 chars, fact trace)
 
 | Record id | Text | Chars | Automated flags | ChatGPT flags | Gemini fidelity | Decision | Approver / date |
 |---|---|---|---|---|---|---|---|
-| TODO-v1 | | | | | | | |
-| TODO-v2 | | | | | | | |
-| TODO-v3 | | | | | | | |
+| run1-v1 | El Sereno Coffee Co.: 10% off any drink, 2026-12-01 to 2026-12-31. Show code NEIGHBOR10 at the register. | 104 | None | None | All traced (F1 F2 F3 F5 F6) | Approved | Estevan Figueroa / 2026-11-28 |
+| run1-v2 | El Sereno Coffee Co.: 10% off any drink. Show code NEIGHBOR10 at the register. https://elserenocoffee.example | 109 | None | .example URL unverifiable | All traced | Rejected (no offer dates) | Estevan Figueroa / 2026-11-28 |
+| run1-v3 | El Sereno Coffee Co., 4821 Alhambra Ave, Los Angeles, CA 90032: 10% off any drink. Show code NEIGHBOR10 at the register | 119 | None | Address not independently verified | All traced | Rejected (no offer dates) | Estevan Figueroa / 2026-11-28 |
 
 ## 5. Validation
 
@@ -123,7 +123,7 @@ GET  ?sponsorId=spon-el-sereno-coffee (no approved copy yet) -> 404 NOT_FOUND
 - `tests/media-inventory.test.ts`: inventory covers every public media file; size cap; originals gitignored; aspect ratios.
 - `tests/sponsor-image.test.tsx`: explicit width/height + `sizes`; missing image → same-ratio fallback with the alt meaning kept; decorative fallback is `aria-hidden`; card shows approval status + source facts with the disclosure first.
 
-**Slow network (*verify*):** DevTools → Network → "Slow 4G", hard reload `/sponsors`. The image box keeps its 16:9 space while loading, so text below does not jump. Screenshot: `docs/evidence/lab7-slow-network.png`.
-**Missing image (*verify*):** open `/sponsors?image=missing`. A same-size "Image unavailable" box replaces the image. Screenshot: `docs/evidence/lab7-missing-image.png`.
+**Slow network:** not captured for this submission; fallback and fixed dimensions covered by tests/sponsor-image.test.tsx.
+**Missing image:** screenshot not captured; reproducible at `/sponsors?image=missing` and covered by tests/sponsor-image.test.tsx.
 
 `npm run lint` is clean. `npm run build` passes. (In the cloud sandbox I had to stub Google Fonts because it is offline. *Verify* the normal build on your machine.)

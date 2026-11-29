@@ -1,0 +1,132 @@
+Setup: Owner A draft id = e882670d-e566-4880-b7a3-64f84f60f992  (status draft, not public)
+
+### ANON-1 INSERT via PostgREST
+$ curl -i -X POST $REST/properties -H 'apikey: <anon key>' -H 'Content-Type: application/json' -d '<listing json>'
+(auth header: NONE (apikey only -> role anon))
+HTTP/2 201 
+date: Sun, 29 Nov 2026 00:22:35 GMT
+content-length: 0
+content-range: */*
+cf-ray: a61d7575497f5e03-LAX
+cf-cache-status: DYNAMIC
+server: cloudflare
+strict-transport-security: max-age=31536000; includeSubDomains; preload
+x-content-type-options: nosniff
+sb-envoy-config-version: E:2026-11-13
+sb-gateway-version: 1
+sb-project-ref: fuikmndsmdlqcbireafw
+sb-request-id: 01a224ae-a556-72df-9793-73295ffe8eb4
+x-envoy-attempt-count: 1
+x-envoy-upstream-service-time: 179
+set-cookie: __cf_bm=S0SZFluQipisKYviV9tQdSQWif3I7tXKKJjOJW2qTAA-1795911755.0873861-1.0.1.1-PtEQTzO6BYnCe0jSnz1a4fkwRyqS9ZqM7Pvoe5PEPs72eSnhg5gVJtrMIlk5CGfcODOVbBSqmR4AaTlJxO4nr.YQwTbr13EGxPLilmp5u9adsP6Gu1V9g_YTV_eQ_jxn; HttpOnly; SameSite=None; Partitioned; Secure; Path=/; Domain=supabase.co; Expires=Sun, 29 Nov 2026 00:52:35 GMT
+alt-svc: h3=":443"; ma=86400
+
+
+### ANON-2 SELECT Owner A's draft via PostgREST
+$ curl -i "$REST/properties?id=eq.e882670d-e566-4880-b7a3-64f84f60f992&select=id,status" -H 'apikey: <anon key>'
+(auth header: NONE (role anon))
+HTTP/2 200 
+date: Sun, 29 Nov 2026 00:22:36 GMT
+content-type: application/json; charset=utf-8
+content-length: 64
+content-range: 0-0/*
+cf-ray: a61d75790e2623de-LAX
+cf-cache-status: DYNAMIC
+content-location: /properties?id=eq.e882670d-e566-4880-b7a3-64f84f60f992&select=id%2Cstatus
+server: cloudflare
+strict-transport-security: max-age=31536000; includeSubDomains; preload
+x-content-type-options: nosniff
+content-profile: public
+sb-envoy-config-version: E:2026-11-13
+sb-gateway-version: 1
+sb-project-ref: fuikmndsmdlqcbireafw
+sb-request-id: 01a224ae-a844-7e7e-9ef4-e2b5222d06f4
+x-envoy-attempt-count: 1
+x-envoy-upstream-service-time: 32
+set-cookie: __cf_bm=PEJQ_Hz3QXoh2E.xhmZmmqNWGBhrM687uZPuE857MEk-1795911755.8382473-1.0.1.1-ABU8v9yp2W48gQ.jNqwXVNluiKT1WXSrt8XOYLQ.JGvUh.VQ1oMhXMSP30RzVELZOoY1WLMmx4JJXOZanUAqnce1XFJ9Ynz5Nbl0J9dQdBZz1eKC3s0Hh6GFxXBBhRjh; HttpOnly; SameSite=None; Partitioned; Secure; Path=/; Domain=supabase.co; Expires=Sun, 29 Nov 2026 00:52:36 GMT
+alt-svc: h3=":443"; ma=86400
+
+[{"id":"e882670d-e566-4880-b7a3-64f84f60f992","status":"draft"}]
+### ANON-3 POST /api/listings with no token
+$ curl -i -X POST $BASE/api/listings -H 'Content-Type: application/json' -d '{}'
+(auth header: NONE)
+HTTP/1.1 401 Unauthorized
+vary: rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch
+content-type: application/json
+Date: Sun, 29 Nov 2026 00:22:36 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+{"error":"Sign in to create a listing."}
+### OTHER-1 PATCH Owner A's draft via PostgREST
+$ curl -i -X PATCH "$REST/properties?id=eq.e882670d-e566-4880-b7a3-64f84f60f992" -H 'apikey: <anon key>' -H 'Authorization: Bearer <OWNER_B JWT>' -H 'Prefer: return=representation' -d '{"title":"hijacked"}'
+(auth header: Bearer <Owner B JWT> (role authenticated, sub = B))
+HTTP/2 200 
+date: Sun, 29 Nov 2026 00:22:36 GMT
+content-type: application/json; charset=utf-8
+content-length: 2
+content-range: */*
+cf-ray: a61d757c6bb4cbac-LAX
+cf-cache-status: DYNAMIC
+server: cloudflare
+strict-transport-security: max-age=31536000; includeSubDomains; preload
+x-content-type-options: nosniff
+content-profile: public
+preference-applied: return=representation
+sb-envoy-config-version: E:2026-11-13
+sb-gateway-version: 1
+sb-jwt-alg: ES256
+sb-jwt-iss: https://fuikmndsmdlqcbireafw.supabase.co/auth/v1
+sb-jwt-sub: 9656ed4e-87bb-4f51-949c-5c4957d44d80
+sb-project-ref: fuikmndsmdlqcbireafw
+sb-request-id: 01a224ae-a9cd-79ab-a5bf-8d1acbbb6b34
+x-envoy-attempt-count: 1
+x-envoy-upstream-service-time: 32
+set-cookie: __cf_bm=EkV5akdA6wCAhQKgtJ59ucM11pq7hVg_1Cx8dGF8NDA-1795911756.2304149-1.0.1.1-NpJh.M5K0CJOJc5hDlnC76dvjAjUXX8oM4QdsIs1mQVC8VjryA38akba6rPLWYuNuu5Y.ZJlzpMBfWLcwVKU.0sKcsOb6ykj2Daq6IeHPYuEPiGiDC17Wwc4fGqonEHs; HttpOnly; SameSite=None; Partitioned; Secure; Path=/; Domain=supabase.co; Expires=Sun, 29 Nov 2026 00:52:36 GMT
+alt-svc: h3=":443"; ma=86400
+
+[]
+### OTHER-2 INSERT a listing with owner_id = Owner A via PostgREST
+$ curl -i -X POST $REST/properties -H 'apikey: <anon key>' -H 'Authorization: Bearer <OWNER_B JWT>' -d '{"owner_id":"<Owner A uid>",...}'
+(auth header: Bearer <Owner B JWT>)
+HTTP/2 403 
+date: Sun, 29 Nov 2026 00:22:36 GMT
+content-type: application/json; charset=utf-8
+cf-ray: a61d757ddefc08c8-LAX
+cf-cache-status: DYNAMIC
+set-cookie: __cf_bm=PhneIB3H9w7iM4CYsAHy1Laew9To4tRg_h_vAFWbTMQ-1795911756.4568515-1.0.1.1-x6IeNu.eaWMogj1.DWNqFyiW6M4jMvHjwl1u1kPOuoy_ZRvDGvRpEtqQ6Vc8IF.AiBvN6ttPwpmDV8o8d1gYeQO3dmkwScDlMXctODYQcMXGBXgYJ8gFekTeB.uRO.zU; HttpOnly; SameSite=None; Partitioned; Secure; Path=/; Domain=supabase.co; Expires=Sun, 29 Nov 2026 00:52:36 GMT
+server: cloudflare
+strict-transport-security: max-age=31536000; includeSubDomains; preload
+vary: Accept-Encoding
+proxy-status: PostgREST; error=42501
+x-content-type-options: nosniff
+sb-envoy-config-version: E:2026-11-13
+sb-gateway-version: 1
+sb-jwt-alg: ES256
+sb-jwt-iss: https://fuikmndsmdlqcbireafw.supabase.co/auth/v1
+sb-jwt-sub: 9656ed4e-87bb-4f51-949c-5c4957d44d80
+sb-project-ref: fuikmndsmdlqcbireafw
+sb-request-id: 01a224ae-aaaf-7508-8576-2c34957edcf0
+x-envoy-attempt-count: 1
+x-envoy-upstream-service-time: 5
+alt-svc: h3=":443"; ma=86400
+
+{"code":"42501","details":null,"hint":null,"message":"new row violates row-level security policy for table \"properties\""}
+### OTHER-3 PATCH /api/listings/e882670d-e566-4880-b7a3-64f84f60f992 as Owner B
+$ curl -i -X PATCH $BASE/api/listings/e882670d-e566-4880-b7a3-64f84f60f992 -H 'Authorization: Bearer <OWNER_B JWT>' -d '{"title":"hijacked"}'
+(auth header: Bearer <Owner B JWT>)
+HTTP/1.1 404 Not Found
+vary: rsc, next-router-state-tree, next-router-prefetch, next-router-segment-prefetch
+content-type: application/json
+Date: Sun, 29 Nov 2026 00:22:37 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+Transfer-Encoding: chunked
+
+{"error":"Listing not found or not editable."}
+### CONTROL Owner A reads own draft (row exists, title unchanged)
+$ curl "$REST/properties?id=eq.e882670d-e566-4880-b7a3-64f84f60f992&select=id,title,status" -H 'Authorization: Bearer <OWNER_A JWT>'
+(auth header: Bearer <Owner A JWT>)
+[{"id":"e882670d-e566-4880-b7a3-64f84f60f992","title":"RLS evidence draft","status":"draft"}]
+Saved to docs/evidence/rls-authorization-evidence.txt

@@ -1,4 +1,6 @@
 import { useId } from "react";
+import type { DisplayableCopy } from "@/lib/promoCopy";
+import SponsorImage, { type SponsorMedia } from "./SponsorImage";
 
 export type ActiveSponsor = {
   sponsorId: string;
@@ -9,7 +11,15 @@ export type ActiveSponsor = {
   distanceMiles: number;
 };
 
-export default function SponsorCard({ sponsor }: { sponsor: ActiveSponsor }) {
+type Props = {
+  sponsor: ActiveSponsor;
+  /** Must come from getApprovedSponsorCopy(): approved, in-window copy only. */
+  copy?: DisplayableCopy | null;
+  media?: SponsorMedia | null;
+  preloadImage?: boolean;
+};
+
+export default function SponsorCard({ sponsor, copy = null, media = null, preloadImage = false }: Props) {
   const headingId = useId();
   const disclosureId = useId();
 
@@ -28,12 +38,25 @@ export default function SponsorCard({ sponsor }: { sponsor: ActiveSponsor }) {
         Sponsored Partner · Paid placement
       </p>
 
+      {media && (
+        <div className="mb-3">
+          <SponsorImage media={media} preload={preloadImage} />
+        </div>
+      )}
+
       <h3 id={headingId} className="text-lg font-semibold text-gray-900">
         <span className="sr-only">Sponsored partner: </span>
         {sponsor.businessName}
       </h3>
 
-      {sponsor.tagline && <p className="mt-1 text-sm text-gray-700">{sponsor.tagline}</p>}
+      {/* Approved promotional copy only; falls back to the tagline when none is live. */}
+      {copy ? (
+        <p className="mt-1 text-sm text-gray-800" data-copy-id={copy.id} data-source-facts={copy.sourceFactIds.join(",")}>
+          {copy.text}
+        </p>
+      ) : (
+        sponsor.tagline && <p className="mt-1 text-sm text-gray-700">{sponsor.tagline}</p>
+      )}
 
       <p className="mt-1 text-sm text-gray-600">
         {sponsor.distanceMiles.toFixed(1)} miles from this home
@@ -56,6 +79,12 @@ export default function SponsorCard({ sponsor }: { sponsor: ActiveSponsor }) {
         Visit {sponsor.businessName}
         <span className="sr-only"> (opens in a new tab)</span>
       </a>
+
+      {copy && (
+        <p className="mt-2 text-xs text-gray-600">
+          Offer ends {copy.offerEndsOn}. Copy approved by {copy.approvedBy} on {copy.approvedOn}.
+        </p>
+      )}
     </aside>
   );
 }

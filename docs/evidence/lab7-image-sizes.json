@@ -1,0 +1,62 @@
+[
+  {
+    "source": "assets-src/sponsors/el-sereno-coffee-storefront.png",
+    "sourceDimensions": "3600x2400",
+    "sourceBytes": 3389319,
+    "output": "public/media/sponsors/el-sereno-coffee-storefront-16x9-1280.webp",
+    "dimensions": "1280x720",
+    "format": "webp",
+    "bytes": 16672,
+    "savedPercent": 99.5
+  },
+  {
+    "source": "assets-src/sponsors/el-sereno-coffee-storefront.png",
+    "sourceDimensions": "3600x2400",
+    "sourceBytes": 3389319,
+    "output": "public/media/sponsors/el-sereno-coffee-storefront-16x9-1280.avif",
+    "dimensions": "1280x720",
+    "format": "avif",
+    "bytes": 13095,
+    "savedPercent": 99.6
+  },
+  {
+    "source": "assets-src/sponsors/el-sereno-coffee-storefront.png",
+    "sourceDimensions": "3600x2400",
+    "sourceBytes": 3389319,
+    "output": "public/media/sponsors/el-sereno-coffee-storefront-16x9-640.webp",
+    "dimensions": "640x360",
+    "format": "webp",
+    "bytes": 8060,
+    "savedPercent": 99.8
+  },
+  {
+    "source": "assets-src/sponsors/el-sereno-coffee-storefront.png",
+    "sourceDimensions": "3600x2400",
+    "sourceBytes": 3389319,
+    "output": "public/media/sponsors/el-sereno-coffee-storefront-16x9-640.avif",
+    "dimensions": "640x360",
+    "format": "avif",
+    "bytes": 6161,
+    "savedPercent": 99.8
+  },
+  {
+    "source": "assets-src/sponsors/el-sereno-coffee-storefront.png",
+    "sourceDimensions": "3600x2400",
+    "sourceBytes": 3389319,
+    "output": "public/media/sponsors/el-sereno-coffee-storefront-1x1-400.webp",
+    "dimensions": "400x400",
+    "format": "webp",
+    "bytes": 6010,
+    "savedPercent": 99.8
+  },
+  {
+    "source": "assets-src/sponsors/el-sereno-coffee-storefront.png",
+    "sourceDimensions": "3600x2400",
+    "sourceBytes": 3389319,
+    "output": "public/media/sponsors/el-sereno-coffee-storefront-1x1-400.avif",
+    "dimensions": "400x400",
+    "format": "avif",
+    "bytes": 4693,
+    "savedPercent": 99.9
+  }
+]

@@ -1,0 +1,40 @@
+[
+  {
+    "page": "http://localhost:3123/sponsors?baseline=1",
+    "htmlBytes": 10804,
+    "imageBytes": 3389646,
+    "images": [
+      {
+        "src": "/media/decor/awning-divider.svg",
+        "status": 200,
+        "type": "image/svg+xml",
+        "bytes": 327
+      },
+      {
+        "src": "/_baseline/el-sereno-coffee-storefront.png",
+        "status": 200,
+        "type": "image/png",
+        "bytes": 3389319
+      }
+    ]
+  },
+  {
+    "page": "http://localhost:3123/sponsors",
+    "htmlBytes": 14232,
+    "imageBytes": 13961,
+    "images": [
+      {
+        "src": "/media/decor/awning-divider.svg",
+        "status": 200,
+        "type": "image/svg+xml",
+        "bytes": 327
+      },
+      {
+        "src": "/_next/image?url=%2Fmedia%2Fsponsors%2Fel-sereno-coffee-storefront-16x9-1280.webp&w=1280&q=75",
+        "status": 200,
+        "type": "image/avif",
+        "bytes": 13634
+      }
+    ]
+  }
+]

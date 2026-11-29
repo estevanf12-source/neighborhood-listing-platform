@@ -1,0 +1,16 @@
+{
+  "$comment": "Copy this file to content/ai-raw/<YYYY-MM-DD>-ai-studio-run<N>.json and paste the model output VERBATIM. Never edit raw output after saving — fixes happen in content/promo-copy.json during review. The app never reads this folder.",
+  "runId": "2026-11-28-ai-studio-run1",
+  "tool": "Google AI Studio",
+  "model": "PASTE the exact model name shown in AI Studio",
+  "temperature": 0.2,
+  "promptRef": "docs/ai-log.md#lab-7-ai-studio-run-1",
+  "generatedAt": "2026-11-28T00:00:00-08:00",
+  "rawText": "PASTE the full, unedited response text here",
+  "variants": [
+    {
+      "text": "PASTE variant 1 exactly as the model wrote it",
+      "trace": [{ "phrase": "El Sereno Coffee Co.", "factId": "F1" }]
+    }
+  ]
+}

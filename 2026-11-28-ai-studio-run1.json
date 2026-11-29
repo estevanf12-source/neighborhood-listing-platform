@@ -1,0 +1,39 @@
+{
+  "runId": "2026-11-28-ai-studio-run1",
+  "tool": "Google AI Studio",
+  "model": "Gemini 4 Hydrogen",
+  "temperature": 0.2,
+  "promptRef": "docs/ai-log.md#lab-7-ai-studio-run-1",
+  "generatedAt": "2026-11-28T22:30:00-08:00",
+  "rawText": "See screenshot docs/evidence/lab7-ai-studio-run1.png (verbatim output; line wraps in the copy were from the AI Studio display, not the model).",
+  "variants": [
+    {
+      "text": "El Sereno Coffee Co.: 10% off any drink, 2026-12-01 to 2026-12-31. Show code NEIGHBOR10 at the register.",
+      "trace": [
+        { "phrase": "El Sereno Coffee Co.", "factId": "F1" },
+        { "phrase": "10% off any drink", "factId": "F2" },
+        { "phrase": "2026-12-01", "factId": "F5" },
+        { "phrase": "2026-12-31", "factId": "F6" },
+        { "phrase": "Show code NEIGHBOR10 at the register", "factId": "F3" }
+      ]
+    },
+    {
+      "text": "El Sereno Coffee Co.: 10% off any drink. Show code NEIGHBOR10 at the register. https://elserenocoffee.example",
+      "trace": [
+        { "phrase": "El Sereno Coffee Co.", "factId": "F1" },
+        { "phrase": "10% off any drink", "factId": "F2" },
+        { "phrase": "Show code NEIGHBOR10 at the register", "factId": "F3" },
+        { "phrase": "https://elserenocoffee.example", "factId": "F7" }
+      ]
+    },
+    {
+      "text": "El Sereno Coffee Co., 4821 Alhambra Ave, Los Angeles, CA 90032: 10% off any drink. Show code NEIGHBOR10 at the register",
+      "trace": [
+        { "phrase": "El Sereno Coffee Co.", "factId": "F1" },
+        { "phrase": "4821 Alhambra Ave, Los Angeles, CA 90032", "factId": "F4" },
+        { "phrase": "10% off any drink", "factId": "F2" },
+        { "phrase": "Show code NEIGHBOR10 at the register", "factId": "F3" }
+      ]
+    }
+  ]
+}

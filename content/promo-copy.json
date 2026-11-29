@@ -1,0 +1,128 @@
+{
+  "records": [
+    {
+      "id": "2026-11-28-ai-studio-run1-v1",
+      "sponsorId": "spon-el-sereno-coffee",
+      "briefId": "brief-el-sereno-coffee-2026-12",
+      "text": "El Sereno Coffee Co.: 10% off any drink, 2026-12-01 to 2026-12-31. Show code NEIGHBOR10 at the register.",
+      "status": "approved",
+      "offerStartsOn": "2026-12-01",
+      "offerEndsOn": "2026-12-31",
+      "factTrace": [
+        {
+          "phrase": "El Sereno Coffee Co.",
+          "factId": "F1"
+        },
+        {
+          "phrase": "10% off any drink",
+          "factId": "F2"
+        },
+        {
+          "phrase": "2026-12-01",
+          "factId": "F5"
+        },
+        {
+          "phrase": "2026-12-31",
+          "factId": "F6"
+        },
+        {
+          "phrase": "Show code NEIGHBOR10 at the register",
+          "factId": "F3"
+        }
+      ],
+      "provenance": {
+        "tool": "Google AI Studio",
+        "model": "Gemini 2.5 Flash",
+        "promptRef": "docs/ai-log.md#lab-7-ai-studio-run-1",
+        "rawOutputRef": "content/ai-raw/2026-11-28-ai-studio-run1.json",
+        "generatedAt": "2026-11-28T22:30:00-08:00",
+        "humanEdits": null
+      },
+      "review": {
+        "approver": "Estevan Figueroa",
+        "reviewedOn": "2026-11-28",
+        "notes": "Only variant with offer dates; ChatGPT no flags; Gemini all phrases traced to F1 F2 F3 F5 F6"
+      }
+    },
+    {
+      "id": "2026-11-28-ai-studio-run1-v2",
+      "sponsorId": "spon-el-sereno-coffee",
+      "briefId": "brief-el-sereno-coffee-2026-12",
+      "text": "El Sereno Coffee Co.: 10% off any drink. Show code NEIGHBOR10 at the register. https://elserenocoffee.example",
+      "status": "rejected",
+      "offerStartsOn": "2026-12-01",
+      "offerEndsOn": "2026-12-31",
+      "factTrace": [
+        {
+          "phrase": "El Sereno Coffee Co.",
+          "factId": "F1"
+        },
+        {
+          "phrase": "10% off any drink",
+          "factId": "F2"
+        },
+        {
+          "phrase": "Show code NEIGHBOR10 at the register",
+          "factId": "F3"
+        },
+        {
+          "phrase": "https://elserenocoffee.example",
+          "factId": "F7"
+        }
+      ],
+      "provenance": {
+        "tool": "Google AI Studio",
+        "model": "Gemini 2.5 Flash",
+        "promptRef": "docs/ai-log.md#lab-7-ai-studio-run-1",
+        "rawOutputRef": "content/ai-raw/2026-11-28-ai-studio-run1.json",
+        "generatedAt": "2026-11-28T22:30:00-08:00",
+        "humanEdits": null
+      },
+      "review": {
+        "approver": "Estevan Figueroa",
+        "reviewedOn": "2026-11-28",
+        "notes": "No offer dates; ChatGPT flagged .example URL as unverifiable; URL duplicates Visit button"
+      }
+    },
+    {
+      "id": "2026-11-28-ai-studio-run1-v3",
+      "sponsorId": "spon-el-sereno-coffee",
+      "briefId": "brief-el-sereno-coffee-2026-12",
+      "text": "El Sereno Coffee Co., 4821 Alhambra Ave, Los Angeles, CA 90032: 10% off any drink. Show code NEIGHBOR10 at the register",
+      "status": "rejected",
+      "offerStartsOn": "2026-12-01",
+      "offerEndsOn": "2026-12-31",
+      "factTrace": [
+        {
+          "phrase": "El Sereno Coffee Co.",
+          "factId": "F1"
+        },
+        {
+          "phrase": "4821 Alhambra Ave, Los Angeles, CA 90032",
+          "factId": "F4"
+        },
+        {
+          "phrase": "10% off any drink",
+          "factId": "F2"
+        },
+        {
+          "phrase": "Show code NEIGHBOR10 at the register",
+          "factId": "F3"
+        }
+      ],
+      "provenance": {
+        "tool": "Google AI Studio",
+        "model": "Gemini 2.5 Flash",
+        "promptRef": "docs/ai-log.md#lab-7-ai-studio-run-1",
+        "rawOutputRef": "content/ai-raw/2026-11-28-ai-studio-run1.json",
+        "generatedAt": "2026-11-28T22:30:00-08:00",
+        "humanEdits": null
+      },
+      "review": {
+        "approver": "Estevan Figueroa",
+        "reviewedOn": "2026-11-28",
+        "notes": "No offer dates; ChatGPT flagged address as unverified; missing final period"
+      }
+    }
+  ]
+}

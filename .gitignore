@@ -41,3 +41,8 @@ yarn-error.log*
 next-env.d.ts
 
 !.env.example
+
+# Lab 7: original/source media stays OUT of the repo and public bundle.
+# Only optimized derivatives in public/media/ are committed.
+/assets-src/
+/public/_baseline/

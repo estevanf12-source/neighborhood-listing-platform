@@ -6,7 +6,13 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "test": "tsx --test tests/*.test.ts tests/*.test.tsx",
+    "media:optimize": "node scripts/optimize-images.mjs",
+    "media:baseline": "node scripts/media-baseline.mjs",
+    "media:measure": "node scripts/measure-page-weight.mjs",
+    "copy:import": "tsx scripts/copy-import.ts",
+    "copy:review": "tsx scripts/copy-review.ts"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.119.2",
@@ -28,6 +34,7 @@
     "eslint-config-next": "16.3.5",
     "global-jsdom": "^31.0.0",
     "jsdom": "^31.0.1",
+    "sharp": "^0.35.6",
     "tailwindcss": "^4",
     "tsx": "^4.23.15",
     "typescript": "^5"

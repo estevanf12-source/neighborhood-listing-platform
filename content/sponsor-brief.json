@@ -1,0 +1,28 @@
+{
+  "$comment": "Facts-only sponsor brief (Lab 7). FICTIONAL business for coursework. This is the ONLY source of truth AI tools may draw from. Every phrase in approved copy must trace to a fact id below.",
+  "briefId": "brief-el-sereno-coffee-2026-12",
+  "sponsorId": "spon-el-sereno-coffee",
+  "version": 1,
+  "approvedBy": "TODO: name of sponsor contact who confirmed these facts (simulated — label as simulated)",
+  "approvedOn": "2026-11-28",
+  "facts": [
+    { "id": "F1", "label": "business name", "value": "El Sereno Coffee Co." },
+    { "id": "F2", "label": "approved offer", "value": "10% off any drink" },
+    { "id": "F3", "label": "offer condition", "value": "Show code NEIGHBOR10 at the register" },
+    { "id": "F4", "label": "address", "value": "4821 Alhambra Ave, Los Angeles, CA 90032" },
+    { "id": "F5", "label": "offer start date", "value": "2026-12-01" },
+    { "id": "F6", "label": "offer end date", "value": "2026-12-31" },
+    { "id": "F7", "label": "url", "value": "https://elserenocoffee.example" }
+  ],
+  "offer": { "startsOn": "2026-12-01", "endsOn": "2026-12-31" },
+  "maxCharacters": 120,
+  "prohibitedWording": [
+    "best", "#1", "number one", "top-rated", "award-winning", "famous",
+    "guarantee", "guaranteed", "risk-free", "100%",
+    "hurry", "act now", "last chance", "limited time", "today only", "don't miss", "ends soon", "while supplies last",
+    "free",
+    "organic", "fair trade", "locally sourced", "healthy",
+    "families", "students", "seniors", "moms", "young professionals"
+  ],
+  "notes": "No claims about taste, quality, sourcing, health, popularity, or who the shop is 'for'. No exclamation points. Dates must be written as supplied (Dec 1–Dec 31, 2026)."
+}

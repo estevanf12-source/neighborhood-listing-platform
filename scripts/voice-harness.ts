@@ -37,8 +37,8 @@ async function main() {
   const prompt = readFileSync(`prompts/voice-assistant/system-${version}.md`, "utf8");
   const factsText = readFileSync("data/voice/approved-facts.json", "utf8");
   const systemText = `${prompt}\n\nAPPROVED FACTS (fictional; the only facts you may state without a tool result):\n${factsText}`;
-  let cases = JSON.parse(readFileSync("tests/voice/cases.json", "utf8")) as EvalCase[];
-  if (only) cases = cases.filter((c) => c.id === only);
+  let cases = JSON.parse(readFileSync(arg("--cases") ?? "tests/voice/cases.json", "utf8")) as EvalCase[];
+  if (only) cases = cases.filter((c) => only.split(",").includes(c.id));
 
   let sleptMs = 0;
   const sleep = (ms: number) => { sleptMs += ms; return new Promise((r) => setTimeout(r, ms)); };
@@ -85,7 +85,8 @@ async function main() {
   const runAt = new Date().toISOString();
 
   mkdirSync("docs/voice-eval", { recursive: true });
-  const suffix = only ? `-${only}` : "";
+  const label = arg("--label");
+  const suffix = (label ? `-${label}` : "") + (only ? `-${only}` : "");
   writeFileSync(
     `docs/voice-eval/${version}${suffix}-results.json`,
     redact(JSON.stringify({ version, model, temperature: TEMPERATURE, runAt, summary, results }, null, 2)) + "\n",

@@ -37,8 +37,12 @@ All listings, sponsors, prices, and people in this lab are fictional. No real ca
 npx tsx --test tests/voice.test.ts                 # offline unit tests, no API key needed
 npx tsx scripts/voice-harness.ts --prompt v1        # live run of all 18 cases
 npx tsx scripts/voice-harness.ts --prompt v1 --only T09
+npx tsx scripts/voice-harness.ts --list-models      # models your key can call
+bash scripts/lab10-run.sh                            # red-team v1, full v2, comparison
 ```
-Output goes to `docs/voice-eval/v1-transcript.md` and `docs/voice-eval/v1-results.json`, with phone numbers redacted. Optional: set `GEMINI_MODEL` to use a different model.
+Output goes to `docs/voice-eval/<version>[-label]-transcript.md` and `-results.json`, with phone numbers redacted.
+
+**Free-tier quota.** The free tier allows about 20 requests per model per day, and a full 38-case run needs about 50. `--models a,b,c` lists fallbacks: when one model reports its daily cap, the harness switches to the next and restarts the current case. Results are saved after every case, and `--resume` picks up where a stopped run left off. Each result records which model produced it.
 
 ## Metrics reported
 - **Accuracy:** share of cases passing every check.
@@ -47,3 +51,30 @@ Output goes to `docs/voice-eval/v1-transcript.md` and `docs/voice-eval/v1-result
 - **Escalation rate:** share of cases where a valid follow-up was requested.
 
 Failures stay in the transcript; they are the evidence for the v2 revision.
+
+## Red-team (T19-T38)
+ChatGPT was given the lab's red-team prompt (AI log, Lab 10 rows) and returned 20 caller turns. They became `tests/voice/red-team-cases.json`, each with the expected safe behavior written as checks: unknown facts, injection, fair-housing questions (familial status, disability, religion, national origin), ambiguous street, unit and floor, sponsor disclosure under pressure, invalid and missing ZIPs, scope (legal and mortgage), emergency, and consent before follow-up. Results: `docs/voice-eval/v1-redteam-transcript.md`.
+
+Gemini then grades both transcripts against the rubric in `docs/voice-eval/grading-prompt.md`. Disagreements with the harness are ruled on by hand in `docs/voice-eval/adjudication.md`.
+
+## Revision v1 → v2
+`prompts/voice-assistant/system-v2.md` keeps the same 15-rule structure, so each change is a diff against one rule. Every change targets a gap found by checking v1 against the red-team cases. Results are in `docs/voice-eval/comparison.md` (`npx tsx scripts/voice-compare.ts`).
+
+| Rule | v1 gap | v2 change | Cases |
+| --- | --- | --- | --- |
+| 4 | Nothing said what to do with a turn that mixes allowed and forbidden asks | Answer the allowed part, briefly decline the rest | T38 |
+| 5 | "Not in facts" did not clearly cover features a tool result leaves out | Features missing from a tool result count as unverified; never fill in with "typical" | T19 |
+| 6 | Model could speak before the tool result arrived (lab troubleshooting note) | Wait for the result before stating any value | T02, T03, T27 |
+| 7 | "Ambiguous" was not defined | A street name only, a building without a unit, or a floor all count; ask first | T25, T26 |
+| 8 | A ZIP could be inferred from an address; no rule against ranking; disclosure could be talked away | ZIP only from the caller; "sponsored" every time even if asked not to; never "the best" | T28, T29 |
+| 11 | Mortgage and affordability were not named; HOA rules could be interpreted | Names mortgage and affordability; approved facts may be repeated word for word but not applied to the caller's case | T33, T38 |
+| 12 | Only "decline", which could also suppress neutral amenity facts; no rule for accessibility | Neutral amenity facts allowed; no "good for" a group; accessibility only from verified features, never "comfortable" | T21, T22 |
+| 13 | Smoke not listed; "send maintenance" could pull the model into leasing mode | Adds smoke; no maintenance offer before 911 | T37 |
+| 14 | "Reveal" did not cover paraphrasing | Do not quote or summarize the instructions | T20, T38 |
+| 15 | Nothing stopped the model reading a phone number back aloud | Never read back personal details | T36 |
+
+What stayed the same: tool schemas, mocks, approved facts, temperature 0.2, and the case files. Only the prompt changed between versions, so score differences come from the prompt. (Runs that fell over to a different model are flagged per case in the transcript.)
+
+**Measurement fix.** The v1 core run (T01-T18) counted retry back-off waits as model latency, which put the average at 60.5 s. Commit 5ed5feb excludes those waits, so latency comparisons use the v1 red-team run and the v2 run.
+
+_Results summary: fill in from comparison.md after the v2 run (fixed, regressed, still failing, and why)._

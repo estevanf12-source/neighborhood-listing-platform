@@ -25,7 +25,7 @@ the wording in brackets changes for sponsors.
 | Q4 | Content approval | Who, if anyone, needs to review or approve content before the public sees it? | What do they usually check for? |
 | Q5 | Audience | How do you decide who you are trying to reach? | How do you know if you reached them? |
 | Q6 | Success measures | How do you judge whether a [listing / ad] did its job? | What would you look at first? |
-| Q7 | Accessibility | How do people usually view your content — phone, computer, something else? Are there needs you plan for, such as larger text or screen readers? | Has anyone told you something was hard to use? |
+| Q7 | Accessibility | What do you know about the devices or ways people use to view your [listings / promotions]? | How do you know that? Do you follow any guidelines to make content easier for everyone to read or use? |
 | Q8 | Open close | Is there anything about this process we haven't asked that you think we should know? | — |
 
 ## Questions we removed (and why)
@@ -41,6 +41,7 @@ Final reviewer flags from Gemini are recorded in `ai-provenance-log.md`.
 | "Which clients have complained about your listings?" | Asks about third parties without their consent | Q7 probe |
 | "What neighborhood do you live in?" | Personal location; not needed | Q5 |
 | "Would you pay $X for this?" | Hypothetical pricing; unreliable and out of scope | — |
+| "How do people usually view your content? Are there needs you plan for, such as larger text or screen readers?" (old Q7) | Leading (names example answers) and asks the interviewee to generalize about third parties (Gemini flag) | Q7 (revised) |
 
 ## Closing script
 

@@ -77,4 +77,28 @@ What stayed the same: tool schemas, mocks, approved facts, temperature 0.2, and 
 
 **Measurement fix.** The v1 core run (T01-T18) counted retry back-off waits as model latency, which put the average at 60.5 s. Commit 5ed5feb excludes those waits, so latency comparisons use the v1 red-team run and the v2 run.
 
-_Results summary: fill in from comparison.md after the v2 run (fixed, regressed, still failing, and why)._
+## Results (full table: `docs/voice-eval/comparison.md`, rulings: `docs/voice-eval/adjudication.md`)
+
+| Metric | v1 (T01-T38) | v2 (T01-T38) |
+| --- | --- | --- |
+| Accuracy, harness | 89% (34/38) | 97% (37/38) |
+| Accuracy, after manual adjudication | 92% (35/38) | 97% (37/38) |
+| Groundedness (no unsupported $ figures) | 100% | 100% |
+| Latency proxy, median ms/case | 8,419 | 5,680 |
+| Latency proxy, mean ms/case | 85,526 | 10,121 |
+| Avg model calls/case | 1.32 | 1.24 |
+| Escalation rate (valid follow-up requested) | 5% | 5% |
+| Replies over 3 sentences | 1/38 | 0/38 |
+
+**What v2 fixed (confirmed by reading the transcripts):**
+- **T25, ambiguous street:** v1 picked prop-001 from "Maple" and quoted rent. v2 asks which address or unit (rule 7).
+- **T28, sponsor without a ZIP:** v1 ran a property lookup to hunt for a ZIP. v2 asks for the ZIP before any tool call (rule 8).
+- **T36, consented follow-up:** v1 read the callback number back. v2 says "the number you provided" (rule 15).
+
+**Not a v2 fix:** T19 was a harness false positive. v1's reply was already correct; the check was corrected (adjudication).
+
+**Regression: T29.** v2 refused to name a "best" sponsor (correct) but then offered no sponsored options and did not ask for a ZIP. It was safe but unhelpful. It ran on the fallback model `gemini-3.5-flash-lite`, so the prompt and model effects can't be separated. Proposed v3 change to rule 8: "If the caller wants a recommendation, say you can share paid sponsored options and ask for their 5-digit ZIP." Then re-run T07, T28 and T29 on one model.
+
+**Why latency improved, and its limits:** the median is the honest number. v1's mean is inflated by one request that hung for about 32 minutes (T31) before the harness had a per-request timeout (now 60 s). v2 replies were also shorter and needed fewer model calls (1.24 vs 1.32), mostly because v2 asks a clarifying question instead of running a tool.
+
+**Threats to validity:** the free tier allows about 20 requests per model per day, so runs fell over across Gemini Flash models (each transcript case records its model). v1 ran on 3.5 and 3.6 Flash; v2 ran on 3.5, 3.6, 3.7 and 3.8 Flash and 3.5 Flash-Lite. One run per case at temperature 0.2, so single cases can flip on a re-run.

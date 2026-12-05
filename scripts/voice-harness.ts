@@ -131,7 +131,7 @@ async function main() {
   let sleptMs = 0;
   const sleep = (ms: number) => { sleptMs += ms; return new Promise((r) => setTimeout(r, ms)); };
   const RETRYABLE = new Set([429, 500, 503]);
-  const fetchRetry = (u: string, i: RequestInit) => fetch(u, i).catch(() => new Response("network error", { status: 503 }));
+  const fetchRetry = (u: string, i: RequestInit) => fetch(u, { ...i, signal: AbortSignal.timeout(60_000) }).catch(() => new Response("network error", { status: 503 }));
 
   const nextModel = (why: string): never => {
     if (modelIdx + 1 >= models.length) throw new AllModelsExhausted(`${models[modelIdx]}: ${why}`);
@@ -167,6 +167,7 @@ async function main() {
         continue;
       }
       if (res.status === 429) nextModel("still rate-limited after retries");
+      if (res.status === 500 || res.status === 503) nextModel(`still unavailable (${res.status}) after retries`);
       throw new Error(`gemini_http_${res.status}: ${body.slice(0, 400)}`);
     }
   };

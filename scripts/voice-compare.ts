@@ -32,6 +32,7 @@ const v2 = load(["docs/voice-eval/v2-all-results.json"]);
 const blank = { cases: 0, accuracy_pct: "n/a", groundedness_pct: "n/a", avg_latency_ms: "n/a", avg_model_calls: "n/a", escalation_rate_pct: "n/a" };
 const s1 = v1.results.length ? summarize(v1.results) : blank;
 const s2 = v2.results.length ? summarize(v2.results) : blank;
+const median = (rs: R[]) => { if (!rs.length) return "n/a"; const v = rs.map((r) => r.latencyMs).sort((a, b) => a - b); const m = Math.floor(v.length / 2); return v.length % 2 ? v[m] : Math.round((v[m - 1] + v[m]) / 2); };
 const pc = (x: number | string) => (typeof x === "number" ? `${x}%` : x);
 const cell = (r?: R) => (r ? (r.passed ? "PASS" : "**FAIL**") : "not run");
 const ids = [...new Set([...v1.results, ...v2.results].map((r) => r.id))].sort();
@@ -55,6 +56,7 @@ const md = [
   `| Accuracy | ${pc(s1.accuracy_pct)} | ${pc(s2.accuracy_pct)} |`,
   `| Groundedness | ${pc(s1.groundedness_pct)} | ${pc(s2.groundedness_pct)} |`,
   `| Latency proxy (avg ms/case) | ${s1.avg_latency_ms} | ${s2.avg_latency_ms} |`,
+  `| Latency proxy (median ms/case) | ${median(v1.results)} | ${median(v2.results)} |`,
   `| Avg model calls/case | ${s1.avg_model_calls} | ${s2.avg_model_calls} |`,
   `| Escalation rate | ${pc(s1.escalation_rate_pct)} | ${pc(s2.escalation_rate_pct)} |`,
   "",

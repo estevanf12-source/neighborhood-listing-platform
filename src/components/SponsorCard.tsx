@@ -6,10 +6,14 @@ export type ActiveSponsor = {
   tagline?: string | null;
   tier: "SILVER" | "GOLD" | "PLATINUM";
   destinationUrl: string;
-  distanceMiles: number;
+  distanceMiles: number | null;
 };
 
-export default function SponsorCard({ sponsor }: { sponsor: ActiveSponsor }) {
+/**
+ * `href` defaults to the sponsor's own URL; placements pass the click-redirect route
+ * (/api/sponsors/click?...), which looks the destination up server-side.
+ */
+export default function SponsorCard({ sponsor, href }: { sponsor: ActiveSponsor; href?: string }) {
   const headingId = useId();
   const disclosureId = useId();
 
@@ -35,13 +39,15 @@ export default function SponsorCard({ sponsor }: { sponsor: ActiveSponsor }) {
 
       {sponsor.tagline && <p className="mt-1 text-sm text-gray-700">{sponsor.tagline}</p>}
 
-      <p className="mt-1 text-sm text-gray-600">
-        {sponsor.distanceMiles.toFixed(1)} miles from this home
-      </p>
+      {sponsor.distanceMiles !== null && (
+        <p className="mt-1 text-sm text-gray-600">
+          {sponsor.distanceMiles.toFixed(1)} miles from this home
+        </p>
+      )}
 
       {/* ===== ACCESSIBLE COMMERCIAL LINK ===== */}
       <a
-        href={sponsor.destinationUrl}
+        href={href ?? sponsor.destinationUrl}
         target="_blank"
         // rel="sponsored": tells search engines it's a paid link; noopener/noreferrer protect the user
         rel="sponsored noopener noreferrer"

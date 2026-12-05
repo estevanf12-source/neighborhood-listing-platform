@@ -1,0 +1,132 @@
+# Sponsor Selection Policy and Decision Note
+
+Branch: `feature/sponsor-selector` (based on `feature/sponsor-selection`).
+All sponsors, properties, and coordinates are fictional.
+
+## 1. What the selector may use (and what it may not)
+
+**Inputs are page context only:** the property id, the placement, the listing's ZIP and
+coordinates, and today's date (America/Los_Angeles).
+
+**Never used:** anything about the visitor. That means no user id, IP address, device, location,
+age, family status, race, religion, disability, income, browsing history, or any other trait. This
+is enforced in code, not just in policy: `SelectionContextSchema` in `src/lib/sponsors/select.ts`
+is `.strict()`, so passing a field such as `visitorAge` or `ip` throws (test: *no profiling*).
+Sponsors are matched to **places**, never to **people**, so the selector cannot steer housing
+ads by protected traits.
+
+## 2. Eligibility rules (applied in this order)
+
+| # | Rule | Where it is enforced | Reject reason |
+|---|------|----------------------|---------------|
+| 1 | Campaign is `APPROVED` (not `PENDING`, `REJECTED`, `PAUSED`) | SQL + `evaluate()` | `not_approved` |
+| 2 | Campaign is booked for this placement | SQL + `evaluate()` | `wrong_placement` |
+| 3 | Today is between `start_date` and `end_date`, **inclusive** | SQL + `evaluate()` | `not_started`, `expired`, `bad_date_range` |
+| 4 | Stored destination URL still passes `SponsorDestinationUrl` | `evaluate()` | `unsafe_destination` |
+| 5 | Listing ZIP is in `service_zips` (**exact**), or the sponsor is within 5 miles (**nearby**) | SQL pre-filter + `evaluate()` | `outside_area` |
+
+The SQL function `get_sponsor_candidates()` pre-filters rules 1–3 and a coarse bounding box for
+rule 5. The pure TypeScript function `selectSponsor(context, candidates)` re-checks every rule
+and makes the final choice, so it can be unit-tested without a database. Every candidate gets a
+`Decision` with its reason, which makes each outcome explainable.
+
+## 3. Deterministic tie-break, and why
+
+1. **Match type:** exact ZIP before nearby. Local relevance beats spend.
+2. **Tier:** PLATINUM > GOLD > SILVER (the paid priority).
+3. **Stable rotation key:** `fnv1a(propertyId | placement | today | sponsorId)`, lowest first.
+4. **Sponsor id:** a final lexical guard so the order is always total.
+
+**Why a hash rotation instead of "fewest impressions"?** The earlier SQL selector
+(`get_active_sponsor`) rotated by `impressions asc`. That value changes every time an ad is shown,
+so the same test could return a different sponsor on the next run, and the outcome depended on
+traffic nobody could see. The hash is stateless:
+
+- **Same page, same day → same sponsor**, regardless of input order (test: *tie … any input order*).
+- **Different properties or days → exposure spreads** across tied sponsors (test: *stable rotation spreads exposure*).
+- No clock and no randomness inside the function. The day is passed in, which is what the lab's
+  troubleshooting step asks for ("inject the clock and random source").
+
+## 4. Fallback, disclosure, and safe redirect
+
+- **House message:** when no sponsor is eligible, `SponsorSlot` shows our own message, labeled
+  "From Neighborhood Listing Platform", so it is never presented as an ad.
+- **Disclosure:** every sponsor placement renders `SponsorCard`, which shows "Sponsored Partner ·
+  Paid placement" visibly above the business name. The link's accessible name starts with
+  "Sponsored:" and uses `rel="sponsored noopener noreferrer"` (tests: `a11y`, `sponsorSlot`).
+- **Click redirect:** `GET /api/sponsors/click?sid=…&placement=…&page=…&zip=…` looks up the
+  **approved, live** sponsor record and redirects to the URL **stored on that record**, after
+  validating it again. Any `url=` or `destination=` in the request is ignored, so the route
+  cannot be used as an open redirect. Unknown, unapproved, expired, or unsafe-URL sponsors get a
+  404 and nothing is logged. The redirect sends `Referrer-Policy: no-referrer`.
+
+## 5. Telemetry restraint
+
+`sponsor_events` stores only: event type (impression or click), sponsor id, placement, page kind
+(listing or neighborhood), the **listing's** ZIP, and a timestamp. There are no IP, user-agent,
+user-id, session, or cookie columns. The impression body schema is strict, so extra fields get a
+400 and are never stored (test: *extra identifying fields are rejected*). The browser beacon sends
+with `credentials: "omit"`. Event rows are insert-only for the public role; it cannot read them back.
+
+## 6. Data exposure
+
+`internal_notes` (admin-only) was added, and public read access is now **column-level**: anon and
+authenticated can select only the public columns, and the functions return only those columns
+(SQL check 6: *anon cannot read internal_notes → permission denied*).
+
+**Bug fixed during review:** the original RLS policy checked `current_date`, which is UTC on
+Supabase. From 4 pm to midnight Pacific that is already the next day, so a campaign would
+disappear early on its last evening. The policy and both functions now use the
+America/Los_Angeles date.
+
+## 7. Query performance (explain plan)
+
+Run as `anon` with the fixture loaded (`supabase/tests/sponsor_selector.sql`):
+
+```
+Index Scan using sponsor_campaigns_live_idx on sponsor_campaigns s (actual rows=2 loops=1)
+  Index Cond: (status = 'APPROVED') AND (start_date <= today_LA) AND (end_date >= today_LA)
+  Filter: ('listing_sidebar' = ANY (placements)) AND ('90032' = ANY (service_zips))
+  Rows Removed by Filter: 2
+```
+
+The existing `(status, start_date, end_date)` index already narrows the scan to live campaigns.
+**No new index was added**, because placement and ZIP filter only a handful of live rows. Revisit
+if live campaigns grow into the thousands (a GIN index on `service_zips` already exists).
+
+## 8. ZIP proximity limitations
+
+- "Nearby" uses straight-line (haversine) miles between the listing's and the sponsor's stored
+  coordinates. It is not drive time, and it ignores freeways and hills.
+- Coordinates come from approved records only (fictional here). Nothing is geocoded from visitors.
+- ZIP codes are mail routes, not neighborhoods. A sponsor that wants a whole neighborhood lists
+  each ZIP explicitly.
+- If a listing has no coordinates, only exact-ZIP matching works (test: *missing coordinates*).
+
+## 9. Test evidence
+
+| Suite | Command | Result |
+|-------|---------|--------|
+| Selection logic | `npx tsx --test tests/selectSponsor.test.ts` | 13/13 pass |
+| Click + impression routes | `npx tsx --test tests/sponsorEvents.test.ts` | 8/8 pass |
+| Disclosure UI | `npx tsx --test tests/sponsorSlot.test.tsx tests/a11y.test.tsx` | 3/3 pass |
+| URL validation (existing) | `npx tsx --test tests/sponsorUrl.test.ts` | 3/3 pass |
+| SQL rules, RLS, grants, explain | `supabase/tests/sponsor_selector.sql` (rolls back) | 8/8 PASS → `docs/evidence/sponsor-selector-sql.txt` |
+| Three-property demo | `npx tsx scripts/demo-sponsors.ts` | identical on every run → `docs/evidence/sponsor-demo.txt` |
+
+Required lab cases: exact ZIP ✓, nearby ✓, inactive ✓, expired ✓, tie ✓, no match ✓.
+
+## 10. AI provenance log
+
+| # | Tool | Prompt | Useful output | Rejected output | Verification | Commit |
+|---|------|--------|---------------|-----------------|--------------|--------|
+| 1 | Claude | Lab assignment text plus the existing `feature/sponsor-selection` code | Selector, routes, migration, tests, demo, this note. Also found the UTC-vs-Pacific RLS date bug | _record any changes you made_ | All test suites run; migration and SQL checks run on Postgres 16 | _fill in_ |
+| 2 | ChatGPT | Adversarial prompt below | _edge cases kept → test names_ | _cases rejected + why_ | _re-run tests_ | _fill in_ |
+| 3 | Gemini | Same adversarial prompt | _edge cases kept → test names_ | _cases rejected + why_ | _re-run tests_ | _fill in_ |
+
+**Adversarial prompt (lab pattern):**
+
+> Act as an adversarial tester for this contextual sponsor-selection function. Generate boundary
+> cases involving dates, ZIP codes, empty data, ties, unapproved records, and unsafe URLs. Do not
+> propose user profiling. For each case give the input, the expected result, and which rule it
+> tests. [paste `src/lib/sponsors/select.ts` and the rules table from section 2]

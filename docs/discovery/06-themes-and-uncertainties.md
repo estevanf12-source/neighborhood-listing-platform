@@ -34,4 +34,6 @@ Lines marked **INFERENCE** are our interpretation, not something a participant s
 | U-03 | What radius do sponsors mean by "a few miles" (N2-03)? Is ZIP close enough? | ZIP targeting may be too coarse |
 | U-04 | Which sponsor claims need proof, and who checks it? | Defines the claim checklist (US-10) |
 | U-05 | Would professionals accept an MLS import, or are there licensing limits on reusing MLS data? | MLS reuse may be restricted; US-12 stays an assumption |
-| U-06 | _(add any AI-invented claims removed during comparison here)_ | Per lab troubleshooting rule |
+| U-06 | AI Studio proposed MLS import (citing N1-01), self-service ad setup (N2-01), and neighborhood reach reporting (N1-05); the notes do not support these. Do professionals want import, do sponsors want self-service, and is reach reporting wanted given it implies collecting visitor location? | Removed from requirements per lab rule; confirm before any story is written |
+| U-07 | Do inquiries and showing bookings happen on our platform, or in the agent's own tools? (from AI Studio) | Decides whether US-04 can count inquiries at all |
+| U-08 | Should placements end at an exact local time (America/Los_Angeles), and do sponsors want a reminder before expiry? (from AI Studio) | Sharpens US-07 acceptance criteria |

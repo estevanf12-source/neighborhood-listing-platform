@@ -81,18 +81,22 @@ America/Los_Angeles date.
 
 ## 7. Query performance (explain plan)
 
-Run as `anon` with the fixture loaded (`supabase/tests/sponsor_selector.sql`):
+Run as `anon` on the project's Supabase database (Dec 5, 2026), with the test fixture loaded
+(`supabase/tests/sponsor_selector.sql`):
 
 ```
-Index Scan using sponsor_campaigns_live_idx on sponsor_campaigns s (actual rows=2 loops=1)
-  Index Cond: (status = 'APPROVED') AND (start_date <= today_LA) AND (end_date >= today_LA)
-  Filter: ('listing_sidebar' = ANY (placements)) AND ('90032' = ANY (service_zips))
-  Rows Removed by Filter: 2
+Seq Scan on sponsor_campaigns s (actual rows=5 loops=1)
+  Filter: (status = 'APPROVED') AND (today_LA between start_date and end_date)
+          AND ('listing_sidebar' = ANY (placements)) AND ('90032' = ANY (service_zips))
+  Rows Removed by Filter: 6
 ```
 
-The existing `(status, start_date, end_date)` index already narrows the scan to live campaigns.
-**No new index was added**, because placement and ZIP filter only a handful of live rows. Revisit
-if live campaigns grow into the thousands (a GIN index on `service_zips` already exists).
+The table holds 11 rows, so Postgres reads its single data page directly instead of using
+`sponsor_campaigns_live_idx` or the GIN index on `service_zips`. (On a local Postgres 16 test
+copy, the planner picked the `(status, start_date, end_date)` index instead. Both plans are
+cheap at this size.) **No new index was added:** placement and ZIP filter only a handful of live
+rows, and the existing indexes already cover the large-table case. Revisit if live campaigns
+grow into the thousands.
 
 ## 8. ZIP proximity limitations
 

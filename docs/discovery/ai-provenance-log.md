@@ -57,22 +57,36 @@ Rules: no secrets, no names, no contact details, no private data in any prompt. 
 - **Verification:** Gemini's flags were compared with the Entry 2 rejection list (8/8 match), and the final guide was re-read for financial or personal data.
 - **Commit:** `a57b7f3`
 
-## Entry 4 — Google AI Studio: notes → themes
+## Entry 4 — Google AI Studio: notes to themes
 
-- **Prompt (lab pattern):**
-  > Convert these de-identified interview notes into themes, uncertainties, and candidate
-  > requirements. Quote no more than necessary. Mark every inference as an inference and list
-  > questions that require stakeholder confirmation. Cite the note ID (e.g. N1-04) for every theme.
-  > [paste `05-simulated-interview-notes.md` tables only]
-- **Useful output:** _themes that matched `06`_
-- **Rejected output:** _any claim without a note ID = invented; list it here AND in `06` as U-06_
-- **Verification:** line-by-line comparison:
+- **Tool / date:** Google AI Studio, Dec 5, 2026
+- **Prompt:** Lab prompt pattern plus rules: cite a note ID for every theme and requirement, drop any claim without one, and treat the notes as simulated. The 16 de-identified simulated notes (N1-01 to N2-08) were pasted inline.
+- **First attempt:** The notes were accidentally left as a placeholder. AI Studio **refused to generate themes without the source notes** instead of inventing data. Re-run with the notes inline.
+- **Useful output:** 5 themes, 14 candidate requirements, 5 inferences labeled "INFERENCE:", 9 confirmation questions. Themes match ours in `06` (approval T1, freshness T2, local reach T3, outcomes/privacy T4, ad separation T5, mobile/accessibility T6, double entry T7).
+- **Line-by-line comparison of candidate requirements:**
 
-  | AI theme/claim | Note IDs cited | Found in notes? | Action |
-  |----------------|----------------|-----------------|--------|
-  | | | | |
+  | # | AI candidate requirement (summary) | Cited | Supported by cited note? | Action |
+  |---|-----------------------------------|-------|--------------------------|--------|
+  | 1 | Import listing data from the MLS | N1-01, N1-02 | **No.** N1-01 is about photos/writing; N1-02 states the pain, not an import | Removed; already US-12 ASSUMPTION; added to U-06 |
+  | 2 | Price/status updates show quickly | N1-03 | Yes | Kept (US-02) |
+  | 3 | Focus authoring on photos and descriptions | N1-01 | Yes | Kept as context |
+  | 4 | Broker approves listing copy | N1-04 | Yes | Kept (US-03) |
+  | 5 | Low-effort self-service ad setup | N2-01 | **No.** Unlabeled inference | Removed; added to U-06 |
+  | 6 | Sponsor preview + approval | N2-02, N2-04 | Yes | Kept (US-06) |
+  | 7 | Guidance on allowed claims | N2-05 | Yes | Kept (US-10) |
+  | 8 | Neighborhood / school-area targeting | N1-05 | Yes | Kept (US-05) |
+  | 9 | Sponsor radius of a few miles | N2-03 | Yes | Kept (US-09; radius vs ZIP is U-03) |
+  | 10 | Auto-expire ads on end date | N2-07 | Yes | Kept (US-07) |
+  | 11 | Report neighborhood/school-area reach | N1-05 | **No.** N1-05 says they are unsure how to measure reach; also implies collecting visitor location | Removed; added to U-06 |
+  | 12 | Inquiry and showing counts | N1-06 | Yes | Kept (US-04) |
+  | 13 | Aggregate call/visit counts, no customer data | N2-06, N2-08 | Yes | Kept (US-08) |
+  | 14 | Mobile-first, usable under zoom | N1-07 | Mostly ("low-vision users" generalizes one client) | Kept (US-11) |
+  | 15 | Sponsor ads labeled, not endorsements | N1-08 | Yes | Kept (US-10) |
 
-- **Commit:** `________`
+- **Rejected output:** Rows 1, 5, 11 (unsupported by the cited note). Confirmation question about "which MLS data sources must be supported" assumes an MLS integration; reworded as U-05/U-06.
+- **Adopted from its questions:** inquiry tracking on-platform vs external tools (new U-07); exact local-time cutoff and expiry reminders for placements (new U-08); broker re-approval scope (confirms existing U-01).
+- **Verification:** Each requirement was checked against the exact note text in `05`: 11 supported, 1 partly, 3 unsupported (all removed). All 5 inferences were labeled.
+- **Commit:** (this commit; see `git log`)
 
 ## Entry 5 — ChatGPT + Gemini: backlog critique
 

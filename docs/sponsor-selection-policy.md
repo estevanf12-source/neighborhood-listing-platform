@@ -111,10 +111,10 @@ grow into the thousands.
 
 | Suite | Command | Result |
 |-------|---------|--------|
-| Selection logic | `npx tsx --test tests/selectSponsor.test.ts` | 13/13 pass |
+| Selection logic | `npx tsx --test tests/selectSponsor.test.ts` | 18/18 pass (5 added from AI review) |
 | Click + impression routes | `npx tsx --test tests/sponsorEvents.test.ts` | 8/8 pass |
 | Disclosure UI | `npx tsx --test tests/sponsorSlot.test.tsx tests/a11y.test.tsx` | 3/3 pass |
-| URL validation (existing) | `npx tsx --test tests/sponsorUrl.test.ts` | 3/3 pass |
+| URL validation | `npx tsx --test tests/sponsorUrl.test.ts` | 3/3 pass (`.local` / `.internal` added) |
 | SQL rules, RLS, grants, explain | `supabase/tests/sponsor_selector.sql` (rolls back) | 8/8 PASS → `docs/evidence/sponsor-selector-sql.txt` |
 | Three-property demo | `npx tsx scripts/demo-sponsors.ts` | identical on every run → `docs/evidence/sponsor-demo.txt` |
 
@@ -125,7 +125,7 @@ Required lab cases: exact ZIP ✓, nearby ✓, inactive ✓, expired ✓, tie �
 | # | Tool | Prompt | Useful output | Rejected output | Verification | Commit |
 |---|------|--------|---------------|-----------------|--------------|--------|
 | 1 | Claude | Lab assignment text plus the existing `feature/sponsor-selection` code | Selector, routes, migration, tests, demo, this note. Also found the UTC-vs-Pacific RLS date bug | _record any changes you made_ | All test suites run; migration and SQL checks run on Postgres 16 | _fill in_ |
-| 2 | ChatGPT | Adversarial prompt below | _edge cases kept → test names_ | _cases rejected + why_ | _re-run tests_ | _fill in_ |
+| 2 | ChatGPT | Adversarial prompt below, with the rules and `evaluate()` / `selectSponsor()` code inline | 15 cases. **Two real bugs, both reproduced before fixing:** (a) the date regex accepted impossible dates like `2026-02-30`; (b) duplicate ids let `selectSponsor()` judge one copy eligible but return another, and the repro returned a **PENDING** sponsor. Fixed with `isRealDate()` and a `duplicate_id` rejection. Its "unsure" URL row led to blocking `.local` / `.internal` hosts. Tests AI-1 to AI-5 added (calendar dates, duplicate ids, far exact ZIP, inclusive radius boundary, empty `serviceZips`). | "Use Vitest": the repo already standardizes on `node:test` via tsx. Pole and date-line cases: haversine handles them, so they were not added. Distance exactly 5.00 mi: tested as an identical point with radius 0 instead, since an exact 5-mile coordinate pair is not practical. | Repro script showed both bugs before the fix and the correct result after; 32/32 tests pass; demo output unchanged | _fill in_ |
 | 3 | Gemini | Same adversarial prompt | _edge cases kept → test names_ | _cases rejected + why_ | _re-run tests_ | _fill in_ |
 
 **Adversarial prompt (lab pattern):**

@@ -109,3 +109,45 @@ test("no profiling: the context rejects visitor traits and invalid input", () =>
   assert.throws(() => selectSponsor(ctx({ zip: "9003" }), SPONSORS));
   assert.throws(() => selectSponsor(ctx({ today: "12/05/2026" }), SPONSORS));
 });
+
+// ---- Added from AI adversarial review (ChatGPT, Dec 5 2026; see AI log entry 2) ----
+
+test("AI-1: impossible calendar dates are rejected; real leap day is accepted", () => {
+  const a = byId(HILLSIDE);
+  const r = selectSponsor(ctx(), [{ ...a, startDate: "2026-02-30" }]);
+  assert.equal(reasonOf(r, HILLSIDE), "bad_date_range");
+  assert.throws(() => selectSponsor(ctx({ today: "2026-02-30" }), [a]));
+  assert.throws(() => selectSponsor(ctx({ today: "2026-13-01" }), [a]));
+  const leap = { ...a, startDate: "2028-02-29", endDate: "2028-03-31" };
+  assert.equal(selectSponsor(ctx({ today: "2028-02-29" }), [leap]).kind, "sponsor");
+});
+
+test("AI-2: duplicate sponsor ids are rejected instead of returning the wrong copy", () => {
+  const a = byId(HILLSIDE);
+  const r = selectSponsor(ctx(), [a, { ...a, status: "PENDING" }]);
+  assert.equal(r.kind, "house");
+  assert.ok(r.decisions.every((d) => d.reason === "duplicate_id"));
+  // A different, unique sponsor still wins when duplicates are present.
+  const r2 = selectSponsor(ctx(), [a, { ...a, status: "PENDING" }, byId(SUNRISE)]);
+  assert.equal(r2.kind === "sponsor" && r2.sponsor.id, SUNRISE);
+});
+
+test("AI-3: exact ZIP is eligible even when the sponsor is far away", () => {
+  const far = { ...byId(HILLSIDE), latitude: 34.3, longitude: -118.5 }; // ~23 mi
+  const r = selectSponsor(ctx(), [far]);
+  assert.equal(r.kind === "sponsor" && r.matchType, "exact_zip");
+});
+
+test("AI-4: radius boundary is inclusive (identical point, radius 0)", () => {
+  const same = { ...byId(FITNESS), latitude: 34.075, longitude: -118.22 };
+  const at = selectSponsor(ctx({ zip: "90041", latitude: 34.075, longitude: -118.22, radiusMiles: 0 }), [same]);
+  assert.equal(at.kind === "sponsor" && at.matchType, "nearby");
+  const off = selectSponsor(ctx({ zip: "90041", latitude: 34.0751, longitude: -118.22, radiusMiles: 0 }), [same]);
+  assert.equal(off.kind, "house");
+});
+
+test("AI-5: empty serviceZips can still match as nearby", () => {
+  const noZips = { ...byId(FITNESS), serviceZips: [] };
+  const r = selectSponsor(ctx({ zip: "90041", latitude: 34.075, longitude: -118.22 }), [noZips]);
+  assert.equal(r.kind === "sponsor" && r.matchType, "nearby");
+});

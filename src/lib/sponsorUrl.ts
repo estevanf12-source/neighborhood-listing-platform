@@ -39,7 +39,7 @@ export const SponsorDestinationUrl = z
         code: "custom",
         message: "Raw IP addresses are not allowed. Use the sponsor's public domain name.",
       });
-    } else if (BLOCKED_HOSTS.has(host) || host.endsWith(".localhost") || !host.includes(".")) {
+    } else if (BLOCKED_HOSTS.has(host) || host.endsWith(".localhost") || host.endsWith(".local") || host.endsWith(".internal") || !host.includes(".")) {
       ctx.addIssue({ code: "custom", message: "Destination must be a public domain name." });
     }
   });

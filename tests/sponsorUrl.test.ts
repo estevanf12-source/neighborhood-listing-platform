@@ -31,6 +31,8 @@ test("other unsafe payloads are also rejected", () => {
     "https://[::1]/admin",
     "https://user:pass@evil.com",
     "https://localhost:3000",
+    "https://printer.local/promo",
+    "https://admin.internal/",
     "not a url",
   ]) {
     const result = validateSponsorSubmission({ businessName: "Test Biz", destinationUrl: url });

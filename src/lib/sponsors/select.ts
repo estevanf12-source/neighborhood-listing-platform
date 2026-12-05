@@ -38,6 +38,14 @@ export interface SponsorCandidate {
 
 const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
 
+/** Format AND calendar check: "2026-02-30" has the right shape but is not a real day. */
+export function isRealDate(s: string): boolean {
+  if (!ISO_DATE.test(s)) return false;
+  const [y, m, d] = s.split("-").map(Number);
+  const t = new Date(Date.UTC(y, m - 1, d));
+  return t.getUTCFullYear() === y && t.getUTCMonth() === m - 1 && t.getUTCDate() === d;
+}
+
 /** Page context. Strict: unknown keys (e.g. visitor traits) are rejected. */
 export const SelectionContextSchema = z
   .object({
@@ -46,7 +54,7 @@ export const SelectionContextSchema = z
     zip: z.string().regex(/^\d{5}$/, "zip must be 5 digits"),
     latitude: z.number().min(-90).max(90).nullable(),
     longitude: z.number().min(-180).max(180).nullable(),
-    today: z.string().regex(ISO_DATE, "today must be YYYY-MM-DD"),
+    today: z.string().refine(isRealDate, "today must be a real YYYY-MM-DD date"),
     radiusMiles: z.number().min(0).max(25).default(5),
   })
   .strict();
@@ -61,7 +69,8 @@ export type RejectReason =
   | "expired"
   | "bad_date_range"
   | "unsafe_destination"
-  | "outside_area";
+  | "outside_area"
+  | "duplicate_id";
 
 export interface Decision {
   sponsorId: string;
@@ -123,7 +132,7 @@ export function evaluate(ctx: z.output<typeof SelectionContextSchema>, c: Sponso
   // Rule 2: booked for this placement.
   if (!c.placements.includes(ctx.placement)) return no("wrong_placement");
   // Rule 3: inside the campaign window, inclusive on both ends (string compare is safe for YYYY-MM-DD).
-  if (!ISO_DATE.test(c.startDate) || !ISO_DATE.test(c.endDate) || c.endDate < c.startDate) return no("bad_date_range");
+  if (!isRealDate(c.startDate) || !isRealDate(c.endDate) || c.endDate < c.startDate) return no("bad_date_range");
   if (ctx.today < c.startDate) return no("not_started");
   if (ctx.today > c.endDate) return no("expired");
   // Rule 4: the stored destination is still safe (defense in depth; it was validated on submit too).
@@ -150,7 +159,12 @@ export function evaluate(ctx: z.output<typeof SelectionContextSchema>, c: Sponso
  */
 export function selectSponsor(context: SelectionContext, candidates: SponsorCandidate[]): SelectionResult {
   const ctx = SelectionContextSchema.parse(context);
-  const decisions = candidates.map((c) => {
+  // Duplicate ids mean the data is corrupt: we cannot know which copy was approved,
+  // so every copy is rejected instead of guessing (found by AI adversarial review).
+  const seen = new Map<string, number>();
+  for (const c of candidates) seen.set(c.id, (seen.get(c.id) ?? 0) + 1);
+  const decisions = candidates.map((c): Decision => {
+    if (seen.get(c.id)! > 1) return { sponsorId: c.id, eligible: false, reason: "duplicate_id" };
     const d = evaluate(ctx, c);
     return d.eligible ? { ...d, rotationKey: rotationKey(ctx, c.id) } : d;
   });

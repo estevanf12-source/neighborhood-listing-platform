@@ -1,0 +1,20 @@
+ n |                         check_name                          |                        expected                        |                         actual                         | result 
+---+-------------------------------------------------------------+--------------------------------------------------------+--------------------------------------------------------+--------
+ 1 | candidates for 90032 sidebar: 2 exact-ZIP + 1 nearby        | Hillside Coffee Co.,Main Street Fitness,Sunrise Movers | Hillside Coffee Co.,Main Street Fitness,Sunrise Movers | PASS
+ 2 | paused / expired / future / wrong-placement never returned  | 0                                                      | 0                                                      | PASS
+ 3 | neighborhood_page placement includes the deli               | 1                                                      | 1                                                      | PASS
+ 4 | 90210 (Beverly Hills) has no candidates -> house message    | 0                                                      | 0                                                      | PASS
+ 5 | get_live_sponsor: approved+live returns 1, paused returns 0 | 1/0                                                    | 1/0                                                    | PASS
+ 6 | anon cannot read internal_notes                             | permission denied                                      | permission denied                                      | PASS
+ 7 | anon can insert an impression event                         | ok                                                     | ok                                                     | PASS
+ 8 | anon cannot read event rows                                 | 0 rows or denied                                       | permission denied                                      | PASS
+(8 rows)
+
+                                                                                                                                                                               QUERY PLAN                                                                                                                                                                               
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Index Scan using sponsor_campaigns_live_idx on sponsor_campaigns s (actual rows=2 loops=1)
+   Index Cond: ((status = 'APPROVED'::campaign_status) AND (start_date <= ((now() AT TIME ZONE 'America/Los_Angeles'::text))::date) AND (start_date <= ((now() AT TIME ZONE 'America/Los_Angeles'::text))::date) AND (end_date >= ((now() AT TIME ZONE 'America/Los_Angeles'::text))::date) AND (end_date >= ((now() AT TIME ZONE 'America/Los_Angeles'::text))::date))
+   Filter: (('listing_sidebar'::text = ANY (placements)) AND ('90032'::text = ANY (service_zips)))
+   Rows Removed by Filter: 2
+(4 rows)
+

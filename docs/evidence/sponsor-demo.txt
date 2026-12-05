@@ -1,0 +1,38 @@
+Sponsor selection demo · placement listing_sidebar · today 2026-12-05 · radius 5 mi
+
+prop-001 El Sereno (90032)
+  -> SPONSOR: Hillside Coffee Co. (GOLD, exact_zip, 0.07 mi)
+     Hillside Coffee Co.      eligible: exact_zip, rotation 739546873
+     Sunrise Movers           eligible: exact_zip, rotation 1319977255
+     Main Street Fitness      eligible: nearby, rotation 4125283665
+     Paused Bakery            rejected: not_approved
+     Expired Hardware         rejected: expired
+     Future Florist           rejected: not_started
+     Sketchy Deals            rejected: unsafe_destination
+     Neighborhood-Page Deli   rejected: wrong_placement
+     Pending Plumbing         rejected: not_approved
+
+prop-002 Lincoln Heights (90031)
+  -> SPONSOR: Main Street Fitness (SILVER, exact_zip, 0.18 mi)
+     Hillside Coffee Co.      eligible: nearby, rotation 2224848988
+     Sunrise Movers           eligible: nearby, rotation 1605779194
+     Main Street Fitness      eligible: exact_zip, rotation 5443952
+     Paused Bakery            rejected: not_approved
+     Expired Hardware         rejected: expired
+     Future Florist           rejected: not_started
+     Sketchy Deals            rejected: unsafe_destination
+     Neighborhood-Page Deli   rejected: wrong_placement
+     Pending Plumbing         rejected: not_approved
+
+prop-003 Beverly Hills (90210)
+  -> HOUSE MESSAGE (no eligible sponsor)
+     Hillside Coffee Co.      rejected: outside_area
+     Sunrise Movers           rejected: outside_area
+     Main Street Fitness      rejected: outside_area
+     Paused Bakery            rejected: not_approved
+     Expired Hardware         rejected: expired
+     Future Florist           rejected: not_started
+     Sketchy Deals            rejected: unsafe_destination
+     Neighborhood-Page Deli   rejected: wrong_placement
+     Pending Plumbing         rejected: not_approved
+

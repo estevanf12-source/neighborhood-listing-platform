@@ -6,7 +6,9 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "test:sponsors": "tsx --test tests/selectSponsor.test.ts tests/sponsorEvents.test.ts tests/sponsorSlot.test.tsx tests/a11y.test.tsx tests/sponsorUrl.test.ts",
+    "demo:sponsors": "tsx scripts/demo-sponsors.ts"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.119.2",

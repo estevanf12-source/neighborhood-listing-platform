@@ -90,12 +90,14 @@ Rules: no secrets, no names, no contact details, no private data in any prompt. 
 
 ## Entry 5 — ChatGPT + Gemini: backlog critique
 
-- **Prompt (send to both):**
-  > Critique these user stories and Given/When/Then acceptance criteria for a student MVP. Point out
-  > criteria that are untestable, stories that are too large, and anything missing for accessibility
-  > or advertising disclosure. Do not invent stakeholder needs. [paste `08-user-stories.md`]
-- **Useful output (ChatGPT):** _…_
-- **Useful output (Gemini):** _…_
-- **Rejected output:** _…_
-- **Verification:** _changes made to `08` and why_
-- **Commit:** `________`
+- **Tool / date:** ChatGPT and Gemini, Dec 5, 2026
+- **Prompt:** Critique the user stories and Given/When/Then criteria for a 2-week, 4-person Next.js + Supabase MVP: untestable criteria, oversized stories, missing accessibility or "Sponsored" disclosure. No invented stakeholder needs; label new stories "SUGGESTION". Under 400 words.
+- **Provenance note:** The first paste missed the stories in both tools. ChatGPT then read `08-user-stories.md` directly from the public `feature/lab4-discovery` branch on GitHub; Gemini received the file contents by paste.
+- **Accepted (both tools agreed):** US-02 had an unresolved "labeled or hidden" rule, now a "Sold" badge. US-06 "exactly as it will render" was subjective, now named fields from the same component. US-10 flagged terms were undefined, now an exact term list plus a price pattern and proof link. US-11 lacked real screen-reader checks, now headings, link names, alt text and a VoiceOver pass.
+- **Accepted (ChatGPT):** rejection reason must be non-empty (US-03); disclosure must show on every page and viewport (US-10).
+- **Accepted (Gemini):** America/Los_Angeles time rule for placement dates (US-07; partly answers U-08); focus moves to the first invalid field (US-01); `aria-live` result count (US-05); "Sponsored" label contrast and `<article aria-label="Sponsored: …">` grouping (US-10). Gemini's draft → in_review gap was added as a criterion inside US-01 instead of a new story, because it is a workflow gap rather than a stakeholder need.
+- **Partly rejected:** Both tools suggested splitting US-01, 03, 06 (and ChatGPT 10, 11) into separate stories. We kept one story each with a task checklist, so the 2-week backlog does not double. RLS stays inside US-03 because approval without authorization is not secure.
+- **Rejected:** ChatGPT's request to specify a viewport (already 375 px at 200%); Gemini's uncited "30–40%" figure for Lighthouse coverage, which was not copied into the docs.
+- **Confirmed:** Both tools' recommended MVP (US-01, 03, 05, 06, 07, 10, 11) matches `10-mvp-plan.md`.
+- **Verification:** Each accepted point was checked against the original criteria before editing. The revised criteria in `08` were re-read for testability (every Then is observable). No new stakeholder needs were added.
+- **Commit:** (this commit; see `git log`)

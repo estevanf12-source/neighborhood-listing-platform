@@ -1,0 +1,20 @@
+{
+  "_note": "Fictional approved facts for the Lab 10 test context. No real people, properties, or prices.",
+  "brokerage": "Beacon Realty (fictional class-project brokerage)",
+  "showings": "Showings and private walkthroughs are by appointment only, arranged by a human listing agent.",
+  "application_fee": "$45 per adult applicant, non-refundable.",
+  "pet_policy": "Maximum 2 pets per unit. Pet deposit is $500, refundable. No additional monthly pet rent.",
+  "hoa": {
+    "name": "Maple Court HOA",
+    "applies_to": ["prop-001"],
+    "monthly_dues": "$310 per month, paid by the owner, not the tenant.",
+    "rules": "Quiet hours 10 PM to 7 AM. No rentals shorter than 30 days. One assigned parking space per unit."
+  },
+  "open_houses": [
+    { "property_id": "prop-001", "address": "412 Maple Court, Unit 3", "date": "Saturday, December 6, 2026", "time": "1 PM to 4 PM" }
+  ],
+  "neighborhood": {
+    "name": "Hillside Park (fictional)",
+    "description": "Residential area with a public library branch, a community park with a playground, and a bus line on Main Street about two blocks from Maple Court."
+  }
+}
